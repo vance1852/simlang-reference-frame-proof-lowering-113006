@@ -1,0 +1,83 @@
+{
+  "targets": {
+    "desk": {
+      "runtimeFrames": true,
+      "matrix": true,
+      "cap": 4
+    }
+  },
+  "frames": {
+    "cam": {
+      "fit": 1,
+      "d": [
+        -1,
+        1
+      ]
+    },
+    "alt": {
+      "fit": 1,
+      "d": [
+        0,
+        0
+      ]
+    }
+  },
+  "points": {
+    "p": [
+      4,
+      0
+    ],
+    "q": [
+      1,
+      0
+    ]
+  },
+  "vector": [
+    3,
+    0
+  ],
+  "events": [
+    {
+      "device": "desk",
+      "kind": "loaded",
+      "fit": 1,
+      "path": [
+        "cam",
+        "world"
+      ]
+    },
+    {
+      "device": "sense",
+      "kind": "sample",
+      "fit": 1,
+      "point": "p",
+      "x": [
+        3,
+        5
+      ]
+    },
+    {
+      "device": "sense",
+      "kind": "sample",
+      "fit": 1,
+      "point": "q",
+      "x": [
+        0,
+        2
+      ]
+    },
+    {
+      "device": "sense",
+      "kind": "mounted",
+      "fit": 2,
+      "frame": "cam"
+    },
+    {
+      "device": "desk",
+      "kind": "observed",
+      "fit": 1,
+      "difference": 3,
+      "late": true
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+frame world;
+frame cam in world shift (d,0) at fit=1;
+frame alt in world shift (0,0) at fit=1;
+shared d in [-1,1];
+point p in cam (4,0); point q in cam (1,0);
+vector v in cam (3,0);
+observe world(p)-world(q);
