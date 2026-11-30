@@ -36,6 +36,45 @@
     3,
     0
   ],
+  "pathCases": [
+    {
+      "name": "translation",
+      "ops": [
+        {
+          "shift": [
+            "d",
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "rotated-shift",
+      "ops": [
+        {
+          "turn": 90
+        },
+        {
+          "shift": [
+            2,
+            0
+          ]
+        },
+        {
+          "turn": -90
+        }
+      ],
+      "compareWith": [
+        {
+          "shift": [
+            2,
+            0
+          ]
+        }
+      ],
+      "tolerance": 0.5
+    }
+  ],
   "events": [
     {
       "device": "desk",
