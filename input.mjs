@@ -1,19 +1,10 @@
-import { readFile } from 'node:fs/promises';
-import { createHash } from 'node:crypto';
-import { join, resolve } from 'node:path';
+import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { readInput as readBundleInput } from './src/bundle.mjs';
 
+// 旧入口保持原签名；实现委托给带 SHA-256 校验的资料包读取。
 export async function readInput(folder = 'fixtures') {
-  const manifest = JSON.parse(await readFile(join(folder, 'manifest.json'), 'utf8'));
-  const contents = {};
-  for (const name of ['program.txt', 'records.json']) {
-    const bytes = await readFile(join(folder, name));
-    if (createHash('sha256').update(bytes).digest('hex') !== manifest[name]) {
-      throw new Error('资料原始字节与清单不符 ' + name);
-    }
-    contents[name] = bytes;
-  }
-  return { source: contents['program.txt'], records: JSON.parse(contents['records.json']) };
+  return readBundleInput(folder);
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {

@@ -1,0 +1,18 @@
+// 合成运动实验的参考系规程（round2）。
+// cam 与底盘 world 之间是一次装夹：固定旋转 turn 90 加共享杠杆臂 d。
+// 点需要平移，底盘速度 v 是向量，只取旋转、不吃平移。
+frame world;
+frame cam in world turn 90 shift (d,0) at fit=1;
+frame cam in world turn 90 shift (d,0) at fit=2;
+frame base in world shift (0,0) at fit=1;
+// rig 是无旋转的纯平移装夹：独立模型会把共享杠杆臂错误拆成两份不相关偏差
+frame rig in world shift (d,0) at fit=1;
+shared d in [-1,1];
+param theta in [-10,10];
+point p in cam (4,0);
+point q in cam (1,0);
+point a in rig (4,0);
+point b in rig (1,0);
+vector v in cam (3,0);
+observe world(p)-world(q) norm;
+observe project world(v);

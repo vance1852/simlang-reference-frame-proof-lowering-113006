@@ -1,0 +1,37 @@
+{
+  "version": 2,
+  "targets": {
+    "desk": { "runtimeFrames": true, "matrix": true, "cap": 4, "float": "f64" },
+    "bare": { "runtimeFrames": false, "matrix": true, "cap": 4, "float": "f64" },
+    "micro": { "runtimeFrames": false, "matrix": true, "cap": 3, "float": "f32" }
+  },
+  "pathCases": [
+    {
+      "name": "conjugate-within-tolerance",
+      "ops": [
+        { "turn": { "ref": "theta" } },
+        { "shift": [2, 0] },
+        { "turn": { "neg": { "ref": "theta" } } }
+      ],
+      "compareWith": [{ "shift": [2, 0] }],
+      "tolerance": 0.5
+    },
+    {
+      "name": "conjugate-exceeds-tolerance",
+      "ops": [
+        { "turn": 90 },
+        { "shift": [2, 0] },
+        { "turn": -90 }
+      ],
+      "compareWith": [{ "shift": [2, 0] }],
+      "tolerance": 0.5
+    }
+  ],
+  "events": [
+    { "device": "desk", "kind": "loaded", "fit": 1, "path": ["cam", "world"] },
+    { "device": "sense", "kind": "sample", "fit": 1, "point": "p", "x": [3, 5] },
+    { "device": "sense", "kind": "sample", "fit": 1, "point": "q", "x": [0, 2] },
+    { "device": "desk", "kind": "observed", "fit": 1, "difference": 3, "late": true },
+    { "device": "sense", "kind": "mounted", "fit": 2, "frame": "cam" }
+  ]
+}

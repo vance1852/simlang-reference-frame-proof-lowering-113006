@@ -1,0 +1,15 @@
+{
+  "name": "reference-frame-pipeline",
+  "version": "2.0.0",
+  "description": "多传感器观测的参考系类型语言、相关性保持的不确定度传播与目标编译",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test",
+    "run:round2": "node run.mjs fixtures/round2",
+    "run:legacy": "node input.mjs"
+  },
+  "license": "UNLICENSED"
+}
